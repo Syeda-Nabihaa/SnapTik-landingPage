@@ -1,0 +1,165 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface text-text-primary font-display;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #1A1A1A; 
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #FF6B6B;
+    border-radius: 9999px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E05555;
+  }
+}
+
+@layer components {
+  /* Glass Card Component */
+  .glass-card {
+    @apply bg-surface-light/5 backdrop-blur-md border border-surface-border rounded-2xl transition-all duration-300;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .glass-card:hover {
+    @apply bg-surface-light/10 border-coral/30;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 107, 107, 0.3);
+  }
+
+  /* Tag Badge */
+  .tag {
+    @apply text-[10px] font-medium tracking-tight bg-surface-light/5 px-2 py-0.5 rounded-full backdrop-blur-sm inline-block;
+  }
+
+  /* Verified Badge */
+  .verified-badge {
+    @apply inline-flex items-center justify-center w-3.5 h-3.5 rounded-full text-[8px] ml-1 bg-verified-blue;
+  }
+
+  /* Heart Animation */
+  .heart-animation {
+    @apply text-coral animate-heart-beat;
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    @apply bg-gradient-to-r from-surface-light via-surface-highlight to-surface-light bg-[length:200%_100%];
+    animation: loading 1.5s infinite;
+  }
+}
+
+@layer utilities {
+  /* Gradient Backgrounds */
+  .bg-gradient-coral {
+    @apply bg-gradient-to-br;
+    background-image: linear-gradient(to bottom right, rgba(255, 107, 107, 0.4), rgba(224, 85, 85, 0.3));
+  }
+  
+  /* Text Gradients */
+  .text-gradient-coral {
+    @apply bg-gradient-to-r from-coral to-coral-light bg-clip-text text-transparent;
+  }
+
+  /* Animation Delays */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Custom Cursor Styles - Monochrome + Coral Theme */
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: #FF6B6B;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+  box-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #FF6B6B;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 0 12px rgba(255, 107, 107, 0.3);
+}
+
+/* Hide default cursor on interactive elements when custom cursor is active */
+@media (min-width: 768px) {
+  a, button, [role="button"], .cursor-pointer {
+    cursor: none;
+  }
+  
+  body {
+    cursor: none;
+  }
+  
+  /* Show default cursor on mobile devices */
+  @media (max-width: 768px) {
+    .custom-cursor-dot,
+    .custom-cursor-ring {
+      display: none;
+    }
+    
+    a, button, [role="button"], .cursor-pointer,
+    body {
+      cursor: auto;
+    }
+  }
+}
+
+/* Optional: Add pulsing animation to the ring on hover */
+@keyframes cursorPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Different cursor states */
+.custom-cursor-dot.clicking {
+  transform: scale(0.8);
+  background-color: #E05555;
+}
+
+.custom-cursor-ring.clicking {
+  transform: scale(0.8);
+  border-color: #E05555;
+}
